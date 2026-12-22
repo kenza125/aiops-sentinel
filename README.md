@@ -97,7 +97,7 @@ cd aiops-sentinel
 
 ### 6.2 Modèle et API de détection
 
-Le modèle est entraîné par `ml/models/train_iforest.py` (le parsing des logs et les données sont décrits dans `PROGRESS.md`) et enregistré dans `models/iforest.joblib`. Ensuite :
+Le modèle entraîné est déjà fourni dans le dépôt (`models/iforest.joblib`) : il n'y a rien à réentraîner. Pour le reproduire, voir `ml/models/train_iforest.py` (parsing des logs et données décrits dans `PROGRESS.md`, les données sont suivies avec DVC). Pour lancer l'API :
 
 ```powershell
 docker build -f Dockerfile.api -t aiops-api:0.1 .
