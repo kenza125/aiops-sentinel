@@ -30,4 +30,5 @@ def validate_report(report, corpus=None):
         return match.group(0)
 
     cleaned = re.sub(r"`([^`\n]+)`", replace, report)
-    return cleaned, removed
+    lines = [ln for ln in cleaned.splitlines() if ln.count(PLACEHOLDER) < 2]
+    return "\n".join(lines), removed
