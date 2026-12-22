@@ -1,0 +1,7 @@
+pandas
+scikit-learn
+mlflow
+dvc
+jsonpickle
+cachetools
+# drain3 s'installe a part : pip install --no-deps drain3 (conflit de versions cachetools)
