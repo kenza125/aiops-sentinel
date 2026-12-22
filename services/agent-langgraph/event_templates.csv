@@ -1,0 +1,47 @@
+EventId,Occurrences,Template
+E1,1723232,Receiving block <BLK> src: <IP> dest: <IP>
+E10,428726,<IP> Served block <BLK> to <IP>
+E11,6837,BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>
+E12,6837,<IP> Starting thread to transfer block <BLK> to <IP>
+E13,120036,Verification succeeded for <BLK>
+E14,67,writeBlock <BLK> received exception <*>
+E15,29,PacketResponder <BLK> <NUM> Exception <*>
+E16,3226,writeBlock <BLK> received exception java.io.IOException: Could not read from stream
+E17,1402047,Deleting block <BLK> file <PATH><BLK>
+E18,1464,Receiving empty packet for block <BLK>
+E19,75,Exception in receiveBlock for block <BLK> java.io.IOException: Connection reset by peer
+E2,575061,BLOCK* NameSystem.allocateBlock: <PATH> <BLK>
+E20,75,writeBlock <BLK> received exception java.io.IOException: Connection reset by peer
+E21,975,BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <BLK> on <IP> size <NUM>
+E22,22,PacketResponder <BLK> <NUM> Exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]
+E23,33,PacketResponder <BLK> <NUM> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]. <NUM> millis timeout left.
+E24,56,Exception in receiveBlock for block <BLK> <*>
+E25,65,Changing block file offset of block <BLK> from <NUM> to <NUM> meta file offset to <NUM>
+E26,34,<IP>:Exception writing block <BLK> to mirror <IP>
+E27,16,Exception in receiveBlock for block <BLK> java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]. <NUM> millis timeout left.
+E28,7,writeBlock <BLK> received exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]. <NUM> millis timeout left.
+E29,6,PacketResponder <BLK> <NUM> Exception java.io.IOException: Broken pipe
+E3,1706728,PacketResponder <NUM> for block <BLK> <*>
+E30,9,"writeBlock <BLK> received exception java.io.IOException: Block <BLK> is valid, and cannot be written to."
+E31,9,<IP>:Failed to transfer <BLK> to <IP> got java.io.IOException: Connection reset by peer
+E32,1396174,BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>
+E33,5545,Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap.
+E34,1288,BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <BLK> on <IP> size <NUM> But it does not belong to any file.
+E35,356207,<IP>:Got exception while serving <BLK> to <IP>:
+E36,13,PacketResponder <BLK> <NUM> Exception java.io.IOException: <*> <*> <*> <*>
+E37,5,Exception in receiveBlock for block <BLK> java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]
+E38,15,writeBlock <BLK> received exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for <*> ch : java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]
+E39,5,Reopen Block <BLK>
+E4,1706514,Received block <BLK> of size <NUM> from <IP>
+E40,4,BLOCK* Removing block <BLK> from neededReplications as it does not belong to any file.
+E41,47,PendingReplicationMonitor timed out block <BLK>
+E42,16,writeBlock <BLK> received exception java.io.IOException: <*> <*>
+E43,5,PacketResponder <BLK> <NUM> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[closed]. <NUM> millis timeout left.
+E44,1,writeBlock <BLK> received exception java.net.NoRouteToHostException: No route to host
+E45,10,Adding an already existing block <BLK>
+E46,3,Exception in receiveBlock for block <BLK> java.io.IOException: Broken pipe
+E5,1719741,BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <NUM>
+E6,7097,Received block <BLK> src: <IP> dest: <IP> of size <NUM>
+E7,6937,<IP>:Transmitted block <BLK> to <IP>
+E8,165,"<IP> Starting thread to transfer block <BLK> to <IP>, <IP>"
+E9,165,BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP> <IP>

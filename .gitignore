@@ -7,3 +7,6 @@ mlartifacts/
 .env
 data/sample.log
 mlflow.db
+
+.venv-agent/
+chroma_db/
