@@ -80,9 +80,17 @@ Les deux échecs de la recherche vectorielle portent sur des identifiants d'év�
 
 ![Dashboard Grafana](docs/img/grafana-dashboard.png)
 
+**Analyse d'un bloc HDFS : verdict du modèle, score, gravité et événements inhabituels (le bloc est bien une anomalie réelle)**
+
+![Analyse d'un bloc](docs/img/streamlit-analysis.png)
+
 **Rapport d'incident avec garde-fou : les commandes inventées par le LLM sont retirées**
 
 ![Rapport et garde-fou](docs/img/streamlit-guardrail.png)
+
+**Assistant RAG : réponse sourcée à une question sur l'événement E44**
+
+![Assistant RAG](docs/img/streamlit-rag.png)
 
 ## 6. Installation et exécution
 
