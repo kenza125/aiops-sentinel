@@ -27,7 +27,7 @@ def main():
     X = data[feature_cols]
     y = data["y"]
 
-    X_train, X_test, y_train, y_test = train_test_split(
+    X_train, X_test, _y_train, y_test = train_test_split(
         X, y, test_size=args.test_size, random_state=args.seed, stratify=y
     )
 

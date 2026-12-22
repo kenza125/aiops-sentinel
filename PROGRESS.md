@@ -13,3 +13,10 @@
 - Decisions : MLflow en base locale sqlite:///mlflow.db ; interface sur le port 5001 car 5000 est pris par le MLflow 2.14 de DCForecaster ; skops_trusted_types pour sauvegarder le modele sklearn avec MLflow 3.19
 - Commandes : python ml/parsing/parse_logs.py --input data/raw/HDFS.log --output data/processed/features.csv ; python ml/models/train_iforest.py ; mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001
 - Prochaine action : Phase 2, tests pytest, Dockerfile et GitHub Actions
+
+## Phase 2 : conteneurisation et CI
+- Termine : tests pytest (3), ruff, Dockerfile (python 3.12-slim), workflow GitHub Actions (test puis build Docker) (tag phase-2)
+- Decisions : requirements-docker.txt sans dvc ; drain3 installe a part dans le Dockerfile ; donnees montees en volume, jamais copiees dans l'image
+- Erreurs : coupure reseau pendant docker build (pip drain3 en echec), corrige en separant les RUN du Dockerfile et en relancant
+- Verification : le parsing de l'echantillon dans le conteneur donne le meme resultat qu'en local (15639 blocs, 25 templates)
+- Prochaine action : Phase 3, Kubernetes local avec kind, Helm, Prometheus et Grafana
