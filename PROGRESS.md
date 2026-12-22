@@ -20,3 +20,32 @@
 - Erreurs : coupure reseau pendant docker build (pip drain3 en echec), corrige en separant les RUN du Dockerfile et en relancant
 - Verification : le parsing de l'echantillon dans le conteneur donne le meme resultat qu'en local (15639 blocs, 25 templates)
 - Prochaine action : Phase 3, Kubernetes local avec kind, Helm, Prometheus et Grafana
+
+## Phase 3 : kind, Helm, Prometheus, Grafana (terminee)
+
+Livrable : API d'inference deployee sur Kubernetes (kind) avec tableau de bord Grafana.
+
+Ce qui a ete fait :
+- ml/models/train_iforest.py sauvegarde le modele dans models/iforest.joblib (dict : model + feature_cols)
+- services/api/app.py : API FastAPI (/health, /predict, /metrics avec prometheus_client)
+- Dockerfile.api + requirements-api.txt : image aiops-api:0.1
+- Cluster kind "aiops" ; image chargee avec kind load docker-image
+- Chart Helm deploy/helm/anomaly-api (Deployment, Service, ServiceMonitor)
+- kube-prometheus-stack (release "monitoring", namespace monitoring), valeurs dans monitoring/kube-prometheus-values.yaml
+- Tableau de bord monitoring/aiops-dashboard.json (latence p95, req/s, taux d'anomalies, total), charge via ConfigMap (label grafana_dashboard=1)
+- scripts/simulate_traffic.py : envoie de vrais blocs HDFS a /predict
+
+Ports locaux (a cause de conteneurs deja presents sur le PC, ne pas les modifier) :
+- API via port-forward : 8020 (kubectl port-forward svc/anomaly-api 8020:8000)
+- Prometheus : 9090, Grafana : 3100 (le port 3000 est pris par le Grafana du TP SII)
+- Grafana : admin / admin (usage local uniquement)
+- URL du dashboard : http://localhost:3100/d/aiops-sentinel
+
+Pieges rencontres :
+- winget n'a pas cree les raccourcis kind, kubectl, helm : copies dans C:\Users\ASUS\bin (ajoute au PATH utilisateur)
+- Les port-forward s'arretent au redemarrage du PC : les relancer
+- Premiere installation de la stack Prometheus lente (images lourdes) : utiliser helm upgrade --install si besoin
+
+Resultat modele (inchange) : precision 0.757, rappel 0.591, F1 0.664.
+
+Suite prevue (parcours rapide pour le module IA avancee) : Phase 6 (RAG LangChain + agents LangGraph + interface Streamlit + README), puis Phases 4 et 5 en version reduite si le temps le permet.

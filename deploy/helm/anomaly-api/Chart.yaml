@@ -1,0 +1,5 @@
+apiVersion: v2
+name: anomaly-api
+description: API de detection d'anomalies AIOps Sentinel
+version: 0.1.0
+appVersion: "0.1"

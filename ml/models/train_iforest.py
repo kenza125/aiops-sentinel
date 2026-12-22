@@ -1,5 +1,7 @@
 ﻿import argparse
+from pathlib import Path
 
+import joblib
 import mlflow
 import mlflow.sklearn
 import pandas as pd
@@ -16,6 +18,7 @@ def main():
     parser.add_argument("--n-estimators", type=int, default=200)
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--model-out", default="models/iforest.joblib")
     args = parser.parse_args()
 
     features = pd.read_csv(args.features)
@@ -70,9 +73,14 @@ def main():
         })
         mlflow.sklearn.log_model(model, name="model", skops_trusted_types=["sklearn.tree._tree.Tree"])
 
+        out = Path(args.model_out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump({"model": model, "feature_cols": feature_cols}, out)
+
     print(f"Blocs : {len(data)} | taux d'anomalies : {y.mean():.4f}")
     print(f"Precision : {precision:.3f} | Rappel : {recall:.3f} | F1 : {f1:.3f}")
     print(f"Matrice : TP={tp} FP={fp} FN={fn} TN={tn}")
+    print(f"Modele sauvegarde : {out}")
 
 
 if __name__ == "__main__":
