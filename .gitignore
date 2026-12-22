@@ -5,3 +5,5 @@ mlruns/
 mlartifacts/
 .ipynb_checkpoints/
 .env
+data/sample.log
+mlflow.db
