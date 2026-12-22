@@ -49,3 +49,14 @@ Pieges rencontres :
 Resultat modele (inchange) : precision 0.757, rappel 0.591, F1 0.664.
 
 Suite prevue (parcours rapide pour le module IA avancee) : Phase 6 (RAG LangChain + agents LangGraph + interface Streamlit + README), puis Phases 4 et 5 en version reduite si le temps le permet.
+
+## Phase 6 : RAG, agents LangGraph, interface (terminee)
+
+- Base de connaissances : 4 documents (catalogue E1 a E46, cycle de vie d un bloc, incidents et actions, systeme), 26 passages indexes dans Chroma (nomic-embed-text).
+- RAG LangChain : recherche hybride (vecteurs + correspondance exacte des identifiants E..), LLM llama3.2 via Ollama, reponses en anglais ou en francais (--lang).
+- Evaluation : 12 questions, recherche vectorielle seule 10/12 (83 %), hybride 12/12 (100 %) (services/rag-assistant/eval_rag.py).
+- Agents LangGraph : detect, coordinator, diagnose, write_report, normal_report (services/agent-langgraph/agent.py).
+- Garde-fou : toute commande absente de la base de connaissances est retiree et signalee (guardrails.py, tests/test_guardrails.py).
+- Interface Streamlit (port 8505) : analyse de bloc et assistant RAG. Captures dans docs/img.
+- README complet publie. 5 tests, ruff et CI verts.
+- Limites : LLM 3B qui peut embellir, gravite heuristique, rappel du modele 0,591, jeu d evaluation RAG petit.
